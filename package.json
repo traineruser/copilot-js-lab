@@ -1,0 +1,18 @@
+{
+  "name": "copilot-js-lab",
+  "version": "1.0.0",
+  "description": "GitHub Copilot for JS & Node.js — Tata Elxsi Lab Repository",
+  "scripts": {
+    "setup": "npm run install:lab1 && npm run install:lab4 && npm run install:demo",
+    "install:lab1": "cd labs/lab1-express-api && npm install",
+    "install:lab4": "cd labs/lab4-unit-tests && npm install",
+    "install:demo": "cd demo/solution && npm install",
+    "test:lab4": "cd labs/lab4-unit-tests && npm test",
+    "start:lab1": "cd labs/lab1-express-api && npm start",
+    "start:demo": "cd demo/solution && npm start"
+  },
+  "keywords": ["github-copilot", "nodejs", "javascript", "training", "tata-elxsi"],
+  "author": "Tata Elxsi Training Team",
+  "license": "UNLICENSED",
+  "private": true
+}

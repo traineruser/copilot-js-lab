@@ -1,0 +1,90 @@
+### Lab 1 — API Test Requests
+### Install VS Code extension: "REST Client" by Huachao Mao
+### Then click "Send Request" above each block
+
+@baseUrl = http://localhost:3000/api
+
+# ─── Create Users ────────────────────────────────────────────────────────────
+
+### Create User 1
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+###
+
+### Create User 2
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com"
+}
+
+###
+
+### Try creating duplicate email (should return 409)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Alice Clone",
+  "email": "alice@example.com"
+}
+
+###
+
+### Try missing fields (should return 400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "No Email User"
+}
+
+# ─── Read ─────────────────────────────────────────────────────────────────────
+
+### Get all users
+GET {{baseUrl}}/users
+
+###
+
+### Get user by ID (replace with real ID from previous response)
+@userId = REPLACE_WITH_REAL_ID
+
+GET {{baseUrl}}/users/{{userId}}
+
+###
+
+### Get user with invalid ID (should return 400)
+GET {{baseUrl}}/users/not-a-valid-id
+
+###
+
+### Search by name
+GET {{baseUrl}}/users/search?name=alice
+
+# ─── Update ───────────────────────────────────────────────────────────────────
+
+### Update user
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+
+{
+  "name": "Alice Updated"
+}
+
+# ─── Delete ───────────────────────────────────────────────────────────────────
+
+### Soft delete user
+DELETE {{baseUrl}}/users/{{userId}}
+
+###
+
+### Verify deleted user no longer in list
+GET {{baseUrl}}/users

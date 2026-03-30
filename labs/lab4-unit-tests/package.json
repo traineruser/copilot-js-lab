@@ -1,0 +1,16 @@
+{
+  "name": "lab4-unit-tests",
+  "version": "1.0.0",
+  "description": "Lab 4 - Unit Test Generation with Copilot",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
